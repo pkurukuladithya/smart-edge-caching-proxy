@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Proxy Dashboard</title>
+    <meta name="description" content="Dashboard for Smart Edge Caching Proxy">
+    <link rel="stylesheet" href="/dashboard/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-server"></i>
+                <h1>Smart Edge <span>Proxy</span></h1>
+            </div>
+            <div class="status-indicator">
+                <span class="dot pulse"></span>
+                <span>System Online</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="metrics-grid">
+                <div class="metric-card glass">
+                    <div class="metric-icon"><i class="fa-solid fa-server"></i></div>
+                    <div class="metric-info">
+                        <h3>Total Requests</h3>
+                        <p id="total-requests">0</p>
+                    </div>
+                </div>
+                <div class="metric-card glass">
+                    <div class="metric-icon cache-hit"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="metric-info">
+                        <h3>Cache Hits</h3>
+                        <p id="cache-hits">0</p>
+                    </div>
+                </div>
+                <div class="metric-card glass">
+                    <div class="metric-icon cache-miss"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                    <div class="metric-info">
+                        <h3>Cache Misses</h3>
+                        <p id="cache-misses">0</p>
+                    </div>
+                </div>
+                <div class="metric-card glass">
+                    <div class="metric-icon p-ratio"><i class="fa-solid fa-percent"></i></div>
+                    <div class="metric-info">
+                        <h3>Hit Ratio</h3>
+                        <p id="hit-ratio">0%</p>
+                    </div>
+                </div>
+                <div class="metric-card glass">
+                    <div class="metric-icon latency"><i class="fa-solid fa-stopwatch"></i></div>
+                    <div class="metric-info">
+                        <h3>Avg Latency</h3>
+                        <p id="avg-latency">0 ms</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="actions-section glass">
+                <div class="section-top">
+                    <div>
+                        <h2><i class="fa-solid fa-play"></i> Interactive Benchmark</h2>
+                        <p>Run a live test to observe caching behavior on specific endpoints.</p>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="btn-products" class="btn primary" onclick="runBenchmark('/api/products')">
+                            <i class="fa-solid fa-box"></i> Test /api/products
+                        </button>
+                        <button id="btn-news" class="btn secondary" onclick="runBenchmark('/api/news')">
+                            <i class="fa-solid fa-newspaper"></i> Test /api/news
+                        </button>
+                        <button id="btn-clear" class="btn danger" onclick="clearResults()">
+                            <i class="fa-solid fa-trash"></i> Reset
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="results-container">
+                    <div class="results-header">
+                        <div class="col">Request #</div>
+                        <div class="col">Latency</div>
+                        <div class="col">Cache Status</div>
+                        <div class="col">Visual</div>
+                    </div>
+                    <div id="results-body">
+                        <!-- Benchmark results pop up here -->
+                        <div class="empty-state">No benchmark data yet. Click a test button above to begin.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/dashboard/script.js"></script>
+</body>
+</html>
