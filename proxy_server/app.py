@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 import httpx
 import time
 import logging
@@ -15,6 +16,15 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("ProxyServer")
 
 app = FastAPI(title="Smart Edge Caching Proxy")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["*"],
+)
 
 # Configuration
 ORIGIN_URL = "http://127.0.0.1:9000"
@@ -39,6 +49,12 @@ async def shutdown_event():
 async def get_metrics():
     """Endpoint to view proxy performance metrics"""
     return JSONResponse(content=metrics.get_stats())
+
+@app.delete("/proxy-cache")
+async def clear_cache():
+    """Endpoint to clear the proxy's in-memory cache"""
+    cache.store.clear()
+    return JSONResponse(content={"status": "success", "message": "Cache cleared"})
 
 @app.get("/dashboard", include_in_schema=False)
 async def dashboard_redirect():
