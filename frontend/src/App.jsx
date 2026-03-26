@@ -158,7 +158,7 @@ function App() {
             <button 
                 onClick={handleClearCache}
                 disabled={animState !== 'idle'}
-                style={{background: 'rgba(248, 113, 113, 0.2)', border: '1px solid var(--accent-red)', color: 'var(--accent-red)', padding: '0.5rem 1rem'}}
+                className="clear-btn"
              >
                 🗑️ Clear Cache
             </button>
@@ -227,11 +227,11 @@ function App() {
           
           {/* SIMULATION LOG WINDOW */}
           {simSteps.length > 0 && (
-              <div className="simulation-log glass-panel" style={{marginTop: '1.5rem', padding: '1rem', background: 'rgba(0,0,0,0.3)'}}>
-                  <h3 style={{fontSize: '1rem', marginBottom: '0.5rem', color: 'var(--accent-cyan)'}}>Real-time Simulation Log</h3>
-                  <ul style={{listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)'}}>
+              <div className="simulation-log">
+                  <h3>Real-time Simulation Log</h3>
+                  <ul style={{listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem'}}>
                       {simSteps.map((step, idx) => (
-                          <li key={idx} className="log-entry" style={{animation: 'slideUp 0.3s ease-out'}}>{step}</li>
+                          <li key={idx} className="log-entry">{step}</li>
                       ))}
                   </ul>
               </div>
